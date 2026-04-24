@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Smart Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>🥗 Smart Food & Fitness Companion</h1>
+        <p class="subtitle">Your Personalized Recommendations</p>
+    </header>
+
+    <main>
+        <div class="results-container">
+            <div class="greeting-box">
+                <h2>Hello, {{ name }}! <span class="age-badge">Age: {{ age }}</span></h2>
+                {% if weight_message %}
+                <p class="weight-msg"><strong>⚖️ Weight Update:</strong> {{ weight_message }}</p>
+                {% endif %}
+            </div>
+
+            <div class="cards-wrapper">
+                <div class="result-card diet-card">
+                    <div class="card-icon">🥑</div>
+                    <h3>Diet Plan</h3>
+                    <p>{{ diet }}</p>
+                </div>
+
+                <div class="result-card mental-card">
+                    <div class="card-icon">🧘</div>
+                    <h3>Mental Wellness</h3>
+                    <p>{{ mental }}</p>
+                    <small>Mood Detected: <b>{{ mood }}</b></small>
+                </div>
+
+                <div class="result-card waste-card">
+                    <div class="card-icon">♻️</div>
+                    <h3>Waste Advice</h3>
+                    <p>{{ waste }}</p>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <a href="/" class="btn btn-secondary">🔙 Go Back</a>
+                <a href="/records" class="btn btn-primary">📋 View All Records</a>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>💡 Powered by Flask, scikit-learn & TextBlob | Made with ❤️</p>
+    </footer>
+</body>
+</html>
